@@ -1,0 +1,16 @@
+{
+  "name": "ganyuan-lohas-farm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "北大柑園樂活農園｜品牌網站與螢火蟲生態資訊平台（純前端）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}
