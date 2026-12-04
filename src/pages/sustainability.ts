@@ -111,7 +111,13 @@ export default {
   <ul class="contents">${boxContents.map((c, i) => `<li class="reveal"><span class="num">0${i + 1}</span><div><b>${h(c.t)}</b><p>${h(c.d)}</p>${c.consent ? tag('pending') : ''}</div></li>`).join('')}</ul>
   <h3 class="sub-h">三節禮盒概念</h3>
   <div class="boxes">${giftBoxes.map((b) => `<article class="box reveal">
-    <div class="box-art" style="--c:${b.color}">${art('gift', `${b.name}禮盒概念插畫`)}</div>
+    <div class="box-art" style="--c:${b.color}">
+  <img
+    src="${b.image}"
+    alt="${b.season}・${b.name}禮盒概念圖"
+    loading="lazy"
+  >
+</div>
     <p class="eyebrow">${b.en} · ${b.season}</p><h3>${b.name}</h3><p>${h(b.text)}</p></article>`).join('')}</div>
   <p class="fine">包裝設計方向：自然米白、森林綠、紅薏仁棕與暖黃色。所有合作及商品皆為提案構想，尚未正式合作或販售。</p>
 </section>

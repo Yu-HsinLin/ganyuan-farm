@@ -1,3 +1,4 @@
+import logoImg from './assets/logo.jpg';
 import './styles.css';
 import { siteConfig } from './data/siteConfig';
 import { h, icon, closeModal, initReveal } from './lib/ui';
@@ -31,7 +32,7 @@ function shell() {
 <button class="skip" id="skip">跳到主要內容</button>
 <header class="nav" id="nav">
   <a class="brand" href="#home" aria-label="${h(siteConfig.name)} 首頁">
-    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 31c0-8 2-14 8-19-1 8-4 14-8 19Zm0 0c0-6-2-10-7-13 0 6 3 10 7 13Z" fill="currentColor"/><circle cx="29" cy="11" r="2" fill="#E8D27A"/></svg>
+    <img class="brand-mark" src="${logoImg}" alt="北大柑園樂活農園 Logo">
     <span><b>${h(siteConfig.name)}</b><small>${h(siteConfig.slogan)}</small></span>
   </a>
   <nav class="nav-links" id="nav-links" aria-label="主要導覽">

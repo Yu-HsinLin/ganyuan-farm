@@ -1,4 +1,7 @@
 // 永續共好：內容依團隊 USR 提案書整理。皆為「提案構想」或「預期成果」，不代表已正式合作、販售或達成。
+import springImg from '../assets/gift-spring.png';
+import dragonImg from '../assets/gift-dragon.png';
+import autumnImg from '../assets/gift-autumn.png';
 
 export const traceFlow = [
   { step: '種植', en: 'Plant', text: '記錄田區、播種日期與耕作方式。' },
@@ -7,6 +10,14 @@ export const traceFlow = [
   { step: '加工', en: 'Process', text: '乾燥、脫殼、挑選或烘焙。' },
   { step: '包裝', en: 'Pack', text: '標示批次編號與包裝日期。' },
   { step: '消費者', en: 'Table', text: '掃描 QR Code，看見這袋穀物的來處。' },
+];
+export const giftFlow = [
+  '物理格外品紅薏仁',
+  '帶殼低溫冷藏・分批碾磨',
+  'SGS 黃麴毒素逐批檢驗',
+  '庇護工場烘焙與組裝',
+  '企業三節禮盒＋QR 永續履歷',
+  '區塊鏈 ESG 影響力憑證',
 ];
 
 export const mrThemes = [
@@ -68,12 +79,31 @@ export const foodSafety = [
   { k: '製程', v: '庇護員工實質參與烘焙或組裝，不得以進貨轉售方式販售' },
 ];
 
-export const giftFlow = ['物理格外品紅薏仁', '帶殼低溫冷藏・分批碾磨', 'SGS 黃麴毒素逐批檢驗', '庇護工場烘焙與組裝', '企業三節禮盒＋QR 永續履歷', '區塊鏈 ESG 影響力憑證'];
-
 export const giftBoxes = [
-  { season: '春節', name: '福穀共好', en: 'Spring Festival', color: '#A65D45', text: '以穀物象徵豐收與分享，送出新年第一份共好的心意。' },
-  { season: '端午', name: '穀香自然', en: 'Dragon Boat Festival', color: '#82936C', text: '初夏的穀香與草葉氣息，適合作為員工與客戶的節令問候。' },
-  { season: '中秋', name: '微光團圓', en: 'Mid-Autumn', color: '#E8D27A', text: '以螢火蟲微光為設計意象，把團圓與土地守護放進同一個禮盒。' },
+  {
+    season: '春節',
+    name: '福穀共好',
+    en: 'Spring Festival',
+    color: '#A65D45',
+    image: springImg,
+    text: '以穀物象徵豐收與分享，送出新年第一份共好的心意。',
+  },
+  {
+    season: '端午',
+    name: '穀香自然',
+    en: 'Dragon Boat Festival',
+    color: '#82936C',
+    image: dragonImg,
+    text: '初夏的穀香與草葉氣息，適合作為員工與客戶的節令問候。',
+  },
+  {
+    season: '中秋',
+    name: '微光團圓',
+    en: 'Mid-Autumn',
+    color: '#E8D27A',
+    image: autumnImg,
+    text: '以螢火蟲微光為設計意象，把團圓與土地守護放進同一個禮盒。',
+  },
 ];
 
 // 科技應用與數位信任架構

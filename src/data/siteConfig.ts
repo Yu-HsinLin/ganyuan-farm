@@ -4,7 +4,7 @@
 export const siteConfig = {
   name: '北大柑園樂活農園',
   nameEn: 'Beida Ganyuan Lohas Farm',
-  sloganLines: ['我很醜可是、', '我很 Natural'],
+  sloganLines: ['我很醜可是', '我很 Natural'],
   slogan: '我很醜可是、我很 Natural',
   tagline: '從土地出發，讓自然發光。',
   brandCopy: '自然不必完美，每一份土地的產物，都有值得被看見的價值。',
@@ -29,9 +29,9 @@ export const siteConfig = {
 
   // 聯絡資訊：待農園提供
   contact: {
-    email: '',
-    phone: '',
-    address: '',
+    email: 'uglybuthealthy1@gmail.com',
+    phone: '0935 309 130',
+    address: '新北市樹林區西園里柑園街二段276巷',
     hours: '',
   },
 

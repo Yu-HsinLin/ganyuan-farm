@@ -52,7 +52,7 @@ export default {
     <p class="hero-copy">${h(siteConfig.brandCopy)}</p>
     <div class="row-btns"><a class="btn" href="#map">探索螢火蟲地圖 ${icon('arrow')}</a><button class="btn-line" data-scroll="home-market">查看近期擺攤</button></div>
   </div>
-  <p class="hero-cap">主視覺為情境示意插畫，可替換為農園實拍照片</p>
+  <p class="hero-cap">主視覺為情境示意插畫</p>
 </section>
 
 <section class="band" id="home-market">
