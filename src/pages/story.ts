@@ -1,3 +1,4 @@
+import culturePhoto from '../assets/indigenous-culture.png';
 import { siteConfig } from '../data/siteConfig';
 import { h, tag, photoOr, art, initReveal } from '../lib/ui';
 
@@ -46,8 +47,8 @@ export default {
   <div class="split reveal">
     <div><p class="eyebrow">Land & culture</p><h2>原住民族文化與土地的連結</h2>
       <p class="lead">土地承載著許多人的生活記憶與智慧。我們希望未來能在族人的參與與同意下，共同呈現土地與文化的故事。</p>
-      <p>在取得相關族人確認及授權之前，本頁不呈現任何特定族群的文化內容、圖騰或傳統知識。</p>${tag('pending')}</div>
-    <div class="ch-art">${art('culture', '土地與文化意象插畫')}</div>
+      <p>此處以提供的照片呈現文化主題；具體族群、活動背景與文化故事尚待確認，後續內容將由相關族人參與規劃。</p>${tag('pending')}</div>
+    <figure style="margin:0"><img src="${culturePhoto}" alt="原住民族文化主題照片，多人穿著服飾牽手站立的背影" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain"><figcaption class="fine">原住民族文化主題照片（使用者提供）；非農園合作或活動紀錄。</figcaption></figure>
   </div>
 </section>
 

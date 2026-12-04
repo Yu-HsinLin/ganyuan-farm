@@ -1,6 +1,16 @@
+import culturePhoto from '../assets/indigenous-culture.png';
+import mrFireflyImg from '../assets/mr-firefly.jpg';
+import mrCultureImg from '../assets/mr-culture.jpg';
+import mrCoixImg from '../assets/mr-coix.jpg';
+
+const mrImages: Record<string, { image: string; alt: string; caption: string }> = {
+  firefly: { image: mrFireflyImg, alt: '螢火蟲生態展區：實體展示與 MR 棲地探索、光源調整概念對照', caption: '螢火蟲生態展區概念：左為實體展示，右為 MR 互動體驗示意。' },
+  coix: { image: mrCoixImg, alt: '紅薏仁食農展區：實體展示與 MR 生長觀察、播種體驗概念對照', caption: '紅薏仁食農展區概念：左為實體展示，右為 MR 互動體驗示意。' },
+  culture: { image: mrCultureImg, alt: '薏苡珠工藝展區：實體展示與 MR 物件故事、串珠體驗概念對照', caption: '薏苡珠工藝與文化展區概念：人物、服飾、故事與工藝情境為視覺示意；正式內容待相關族人共同規劃、確認及授權。' },
+};
 import { traceFlow, mrThemes, courseFlow, giftFlow, giftBoxes, sdgs, giftProposal, marketFacts, bmcParties, bmcRows, benchmarkNote, dualSignals, boxContents, procurementGuide, foodSafety, techLayers, outcomes, references } from '../data/sustainabilityData';
 import { siteConfig } from '../data/siteConfig';
-import { h, icon, tag, art, fireflies, initReveal, extLink } from '../lib/ui';
+import { h, icon, tag, art, fireflies, initReveal, extLink, openModal } from '../lib/ui';
 import giftImg from '../assets/giftbox-concept.jpg';
 
 const refLink = (id: string) => { const r = references.find((x) => x.id === id); return r ? `<a class="ref-a" href="${r.url}" target="_blank" rel="noopener noreferrer">來源</a>` : '<span class="ref-a">來源：團隊提案書</span>'; };
@@ -58,11 +68,17 @@ export default {
   ${fireflies(8, 31)}
   <header class="shead"><p class="eyebrow">Proposal 02 · Mixed reality learning</p><h2>讓土地成為沒有圍牆的教室。</h2>
   <p class="lead">以 MR 混合實境結合實地參訪，把螢火蟲生態、紅薏仁食農與在地文化帶進課堂。本網站不包含實際 MR 系統，僅呈現教育構想。</p></header>
-  <div class="mr-list">${mrThemes.map((t, i) => `<article class="mr reveal ${i % 2 ? 'rev' : ''}">
-    <div class="mr-art">${art(t.art, `${t.title}情境插畫`)}</div>
-    <div class="mr-text"><p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${t.en}</p><h3>${t.title}</h3><p>${h(t.text)}</p>
+  <div class="mr-list">${mrThemes.map((t, i) => `<article class="mr reveal" style="display:block">
+    <figure style="margin:0 0 24px">
+      <button type="button" data-mr-image="${h(t.key)}" aria-label="放大查看${h(t.title)}概念圖" style="display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in">
+        <img src="${mrImages[t.key].image}" alt="${h(mrImages[t.key].alt)}" width="2172" height="724" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain">
+      </button>
+      <figcaption class="fine" style="margin-top:12px">${h(mrImages[t.key].caption)} 點選圖片可放大查看。</figcaption>
+    </figure>
+    ${t.key === 'culture' ? `<figure style="margin:0 0 24px"><button type="button" data-culture-photo aria-label="放大查看原住民族文化主題照片" style="display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in"><img src="${culturePhoto}" alt="原住民族文化主題照片，多人穿著服飾牽手站立的背影" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain"></button><figcaption class="fine">原住民族文化主題照片（使用者提供）；非農園合作或活動紀錄。</figcaption></figure>` : ''}
+    <div class="mr-text"><p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${t.en}</p><h3>${t.title}</h3><p>${h(t.key === 'culture' ? '以使用者提供的照片及薏苡工藝展區概念圖，呈現土地與文化教育的規劃方向。具體文化故事與課程內容將由相關族人共同規劃及確認。' : t.text)}</p>
     <ul class="chips">${t.points.map((p) => `<li>${h(p)}</li>`).join('')}</ul>
-    ${t.needsConsent ? `<p class="notice dark">${icon('info', 16)} 原住民族文化內容須由相關族人確認及授權，未經授權前不呈現任何特定族群的文化內容。</p>` : ''}
+    ${t.needsConsent ? `<p class="notice dark">${icon('info', 16)} 原住民族文化內容須由相關族人確認及授權，本圖為展區視覺概念，並非已核實或獲授權的族群文化展示內容。</p>` : ''}
     ${tag('proposal')}</div></article>`).join('')}</div>
   <div class="course reveal"><p class="eyebrow">NTPU course collaboration</p><h3>臺北大學課程合作構想</h3>${flowList(courseFlow, 'light')}</div>
   <div class="course reveal" id="s-mr-hall"><p class="eyebrow">MR exhibition</p><h3>MR 虛實互動展區（籌備中）</h3>
@@ -139,7 +155,7 @@ export default {
   <header class="shead"><p class="eyebrow">Digital trust architecture</p><h2>科技應用與數位信任</h2>
   <p class="lead">讓每一盒禮物都能說清楚：原料從哪裡來、誰做的、創造了多少影響力。</p></header>
   <div class="tech3">${techLayers.map((t, i) => `<article class="reveal"><div class="tech-ico">${[qrConcept(), sbtBadge(), art('night', '螢火蟲共創地圖')][i]}</div>
-    <p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${h(t.en)}</p><h3>${h(t.title)}</h3><p>${h(t.text)}</p>
+    <p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${h(t.en)}</p><h3>${h(t.title)}</h3><p>${h(t.key === 'culture' ? '以使用者提供的照片及薏苡工藝展區概念圖，呈現土地與文化教育的規劃方向。具體文化故事與課程內容將由相關族人共同規劃及確認。' : t.text)}</p>
     ${t.link ? `<a class="btn-text" href="${t.link}">${h(t.linkText!)} ${icon('arrow', 16)}</a>` : ''}</article>`).join('')}</div>
 </section>
 
@@ -157,6 +173,17 @@ export default {
   <ol>${references.map((r) => `<li id="ref-${r.id}">${h(r.text)}　<a href="${h(r.url)}" target="_blank" rel="noopener noreferrer">連結</a></li>`).join('')}</ol></details>
 </section>`,
   mount(root: HTMLElement) {
+    root.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-mr-image]');
+      if (!button) return;
+      const item = mrImages[button.dataset.mrImage!];
+      if (!item) return;
+      openModal(`<figure style="margin:0"><img src="${item.image}" alt="${h(item.alt)}" style="display:block;width:100%;height:auto;object-fit:contain"><figcaption style="padding:16px">${h(item.caption)} 本圖為提案概念示意，非實際建置成果。</figcaption></figure>`, 'MR 展區概念圖');
+    });
+    root.addEventListener('click', (event) => {
+      if (!(event.target as HTMLElement).closest('[data-culture-photo]')) return;
+      openModal(`<figure style="margin:0"><img src="${culturePhoto}" alt="原住民族文化主題照片" style="display:block;width:100%;height:auto"><figcaption style="padding:16px">原住民族文化主題照片（使用者提供）；非農園合作或活動紀錄。</figcaption></figure>`, '原住民族文化主題照片');
+    });
     // 手機版表格：為每個儲存格加上欄名
     root.querySelectorAll('table.stack').forEach((t) => { const hs = [...t.querySelectorAll('thead th')].map((x) => x.textContent || ''); t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => td.setAttribute('data-l', hs[i] || ''))); });
     root.addEventListener('click', (e) => { const j = (e.target as HTMLElement).closest<HTMLElement>('[data-jump]'); if (j) document.getElementById(j.dataset.jump!)?.scrollIntoView({ behavior: 'smooth' }); });

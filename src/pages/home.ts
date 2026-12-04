@@ -1,3 +1,4 @@
+import culturePhoto from '../assets/indigenous-culture.png';
 import { siteConfig } from '../data/siteConfig';
 import { upcomingEvents } from '../data/marketEvents';
 import { products } from '../data/products';
@@ -124,7 +125,7 @@ export default {
   ${sectionHead('GROWING TOGETHER', '讓不完美，創造更多美好', `<p class="shead-note">${tag('proposal')} 以下皆為尚未實際執行的提案構想</p>`)}
   <div class="grow">
     <article class="reveal"><div class="grow-art qr-art">${qrConcept()}</div><p class="eyebrow">01 · Traceability</p><h3>農產品溯源與產銷資訊</h3><p>種植 → 採收 → 分級 → 加工 → 包裝 → 消費者。一個 QR Code，看見一袋穀物的來處。</p></article>
-    <article class="reveal"><div class="grow-art">${art('night', 'MR 生態教育插畫')}</div><p class="eyebrow">02 · MR learning</p><h3>MR 食農、生態及原住民族文化教育</h3><p>讓土地成為沒有圍牆的教室。文化內容須經相關族人確認及授權。</p></article>
+    <article class="reveal"><figure style="margin:0 0 20px"><img src="${culturePhoto}" alt="原住民族文化主題照片，多人穿著服飾牽手站立的背影" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain"><figcaption class="fine">原住民族文化主題照片（使用者提供）；非農園合作或活動紀錄。</figcaption></figure><p class="eyebrow">02 · MR learning</p><h3>MR 食農、生態及原住民族文化教育</h3><p>讓土地成為沒有圍牆的教室。文化內容須經相關族人確認及授權。</p></article>
     <article class="reveal"><div class="grow-art"><img src="${giftImg}" alt="紅薏仁永續禮盒包裝概念（AI 算圖示意）" loading="lazy"></div><p class="eyebrow">03 · ESG gift box</p><h3>「我很醜，可是我很有溫度」ESG 庇護共好禮盒</h3><p>物理格外品紅薏仁磨粉製餅，由具食安認證的庇護工場烘焙，成為企業三節 ESG 採購禮盒；每盒附 QR 永續數位履歷。</p></article>
   </div>
   <p class="more"><a class="btn-line" href="#sustainability">閱讀完整提案 ${icon('arrow')}</a></p>
