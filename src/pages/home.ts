@@ -1,3 +1,5 @@
+import sunsetPhoto from '../assets/story-sunset.png';
+import './home-hero.css';
 import culturePhoto from '../assets/indigenous-culture.png';
 import { siteConfig } from '../data/siteConfig';
 import { upcomingEvents } from '../data/marketEvents';
@@ -9,7 +11,7 @@ import { annualYield } from '../data/agricultureData';
 import { marketEvents } from '../data/marketEvents';
 import { stats, sumBy } from '../lib/firefly';
 import { lineChart, barChart, donutChart, C } from '../lib/charts';
-import { h, icon, tag, art, heroScene, fireflies, photoOr, extLink, sectionHead, initReveal, countUp } from '../lib/ui';
+import { h, icon, tag, art, fireflies, photoOr, extLink, sectionHead, initReveal, countUp } from '../lib/ui';
 import { eventRow, eventDetail } from './market';
 import { productDetail } from './products';
 import { qrConcept } from './sustainability';
@@ -44,8 +46,8 @@ export default {
       ? `https://www.youtube-nocookie.com/embed/${vid.videoId}`
       : siteConfig.youtubeChannelId ? `https://www.youtube-nocookie.com/embed/videoseries?list=UU${siteConfig.youtubeChannelId.slice(2)}` : '';
     return `
-<section class="hero">
-  <div class="hero-art">${siteConfig.images.hero ? `<img src="${h(siteConfig.images.hero)}" alt="農園景觀">` : heroScene()}</div>
+<section class="hero hero-sunset">
+  <div class="hero-art"><img src="${sunsetPhoto}" alt="夕陽下的農園花草景觀" fetchpriority="high"></div>
   <div class="hero-in band">
     <p class="hero-brand">${h(siteConfig.name)}</p>
     <h1 class="hero-title">${siteConfig.sloganLines.map((l) => `<span>${h(l)}</span>`).join('')}</h1>
@@ -53,7 +55,7 @@ export default {
     <p class="hero-copy">${h(siteConfig.brandCopy)}</p>
     <div class="row-btns"><a class="btn" href="#map">探索螢火蟲地圖 ${icon('arrow')}</a><button class="btn-line" data-scroll="home-market">查看近期擺攤</button></div>
   </div>
-  <p class="hero-cap">主視覺為情境示意插畫</p>
+  
 </section>
 
 <section class="band" id="home-market">

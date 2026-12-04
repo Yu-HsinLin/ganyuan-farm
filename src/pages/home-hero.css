@@ -1,0 +1,22 @@
+/* 透明度僅套用照片，保留文字與按鈕原本的顏色。 */
+.hero-sunset .hero-art img {
+    opacity: .65;
+    object-position: center;
+}
+.hero-sunset .hero-art::after {
+    background: linear-gradient(90deg,
+    rgba(247, 244, 234, .97) 0%,
+    rgba(247, 244, 234, .94) 32%,
+    rgba(247, 244, 234, .82) 53%,
+    rgba(247, 244, 234, .20) 80%,
+    rgba(247, 244, 234, .08) 100%);
+}
+@media (max-width: 760px) {
+    .hero-sunset .hero-art img { opacity: .45; }
+    .hero-sunset .hero-art::after {
+    background: linear-gradient(180deg,
+    rgba(247, 244, 234, .96) 0%,
+    rgba(247, 244, 234, .92) 65%,
+    rgba(247, 244, 234, .55) 100%);
+}
+}
