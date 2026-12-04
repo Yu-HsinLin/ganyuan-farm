@@ -1,6 +1,20 @@
+import sunsetPhoto from '../assets/story-sunset.png';
+import farmPhoto from '../assets/story-farm.png';
+import seedlingPhoto from '../assets/story-seedling.png';
+import localPhoto from '../assets/story-local.png';
+import logoPhoto from '../assets/logo.jpg';
+import coixPhoto from '../assets/red-coix.jpg';
+
+const chapterPhotos = [
+  { image: farmPhoto, alt: '農園田區與栽培環境照片' },
+  { image: logoPhoto, alt: '北大柑園樂活農園品牌 Logo' },
+  { image: seedlingPhoto, alt: '土壤與幼苗近照' },
+  { image: coixPhoto, alt: '農園紅薏仁實拍照片' },
+  { image: localPhoto, alt: '田區參訪與在地農業環境照片' },
+];
 import culturePhoto from '../assets/indigenous-culture.png';
 import { siteConfig } from '../data/siteConfig';
-import { h, tag, photoOr, art, initReveal } from '../lib/ui';
+import { h, tag, initReveal } from '../lib/ui';
 
 // 尚未取得農園正式歷史與文化資料：以下文案為可替換的示意內容，不含任何成立年份、創辦人或特定族群資訊。
 const chapters = [
@@ -22,18 +36,20 @@ export default {
   title: '關於農園',
   html: () => `
 <section class="story-hero">
-  <div class="sh-art">${photoOr(siteConfig.images.story, 'field', '農園景觀插畫（情境示意）')}</div>
+  <div class="sh-art"><img src="${sunsetPhoto}" alt="夕陽下的農園花草景觀" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:cover"></div>
   <div class="sh-text band">
     <p class="eyebrow">OUR STORY</p>
     <h1>不完美的外表，<br>最真實的自然。</h1>
     <p class="lead">${h(siteConfig.brandCopy)}</p>
-    <p class="fine">頁面插畫為情境示意，可替換為農園實拍照片。部分內容${tag('pending')}，不捏造成立年份、創辦人故事或文化內容。</p>
+    <p class="fine">本頁照片由使用者提供。部分文字資訊${tag('pending')}，不捏造成立年份、創辦人故事或文化內容。</p>
   </div>
 </section>
 
 <section class="band chapters">
   ${chapters.map((c, i) => `<article class="chapter reveal ${i % 2 ? 'rev' : ''}">
-    <div class="ch-art">${art(c.art, `${c.title}插畫`)}</div>
+    <div class="ch-art" style="aspect-ratio:auto;overflow:visible">
+      <img src="${chapterPhotos[i].image}" alt="${h(chapterPhotos[i].alt)}" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain">
+    </div>
     <div class="ch-text"><p class="eyebrow">${String(i + 1).padStart(2, '0')} · ${c.en}</p><h2>${c.title}</h2>${c.body.map((p) => `<p>${h(p)}</p>`).join('')}${tag(c.tag)}</div>
   </article>`).join('')}
 </section>
