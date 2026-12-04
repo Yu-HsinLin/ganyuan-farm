@@ -4,28 +4,10 @@ import { h, icon, tag, photoOr, openModal, initReveal } from '../lib/ui';
 export function productDetail(id: string) {
   const p = getProduct(id);
   if (!p) return;
-  const t = p.trace;
-  const trace = t ? `<section class="trace">
-    <p class="eyebrow">Digital traceability</p>
-    <h4>數位產品履歷 ${tag('sample')}</h4>
-    <dl class="kv two">
-      <dt>生產地區</dt><dd>${h(t.region)}</dd><dt>生產批次</dt><dd class="num">${h(t.batch)}</dd>
-      <dt>種植日期</dt><dd class="num">${h(t.planted)}</dd><dt>採收日期</dt><dd class="num">${h(t.harvested)}</dd>
-      <dt>耕作方式</dt><dd>${h(t.method)}</dd><dt>包裝資訊</dt><dd>${h(t.packing)}</dd>
-    </dl>
-    <ol class="timeline">
-      <li><b>種植</b><span class="num">${h(t.planted)}</span></li>
-      <li><b>採收</b><span class="num">${h(t.harvested)}</span></li>
-      ${t.process.map((s) => `<li><b>${h(s)}</b><span>加工流程</span></li>`).join('')}
-      <li><b>包裝</b><span>批次 ${h(t.batch)}</span></li>
-      <li><b>消費者</b><span>掃描包裝 QR Code（概念）</span></li>
-    </ol>
-    <p class="fine">履歷為示意資料，尚未取得正式產銷履歷驗證，故不使用任何官方驗證標章。</p>
-  </section>` : '';
   openModal(`<article class="pd">
-    <div class="pd-art">${photoOr(p.image, p.art, `${p.name} 插畫示意`)}<p class="cap">插畫為示意，可替換為實拍產品照片</p></div>
+    <div class="pd-art">${photoOr(p.image, p.art, `${p.name}${p.proposal ? '概念示意' : '實拍照片'}`)}<p class="cap">${p.proposal ? '提案商品概念示意，尚未販售' : '農園紅薏仁實拍照片'}</p></div>
     <div class="pd-body">
-      <p class="meta">${h(p.category)}　${p.proposal ? tag('proposal') : tag('sample')}</p>
+      <p class="meta">${h(p.category)}　${p.proposal ? tag('proposal') : tag('real')}</p>
       <h3>${h(p.name)} <em>${h(p.nameEn)}</em></h3>
       <p class="lead">${h(p.summary)}</p>
       <ul class="feat">${p.features.map((f) => `<li>${icon('leaf', 16)}${h(f)}</li>`).join('')}</ul>
@@ -34,7 +16,6 @@ export function productDetail(id: string) {
         <dt>食用方式</dt><dd>${h(p.usage)}</dd><dt>保存方式</dt><dd>${h(p.storage)}</dd>
       </dl>
       <section class="farm2table"><p class="eyebrow">From farm to table</p><h4>從土地到餐桌</h4><p>${h(p.story)}</p></section>
-      ${trace}
     </div></article>`, p.name);
 }
 
@@ -47,16 +28,16 @@ export default {
   <p class="eyebrow">NATURAL PRODUCTS</p>
   <h1>不完美的自然好物。</h1>
   <p class="lead">大小不一、顏色深淺不同，卻是這片土地最誠實的樣子。本站僅展示產品資訊，不提供線上購買。</p>
-  <p class="notice">${icon('info', 16)} 商品規格、供應狀態與履歷為<strong>示意內容</strong>，待農園提供正式資料後替換。</p>
+  <p class="notice">${icon('info', 16)} 紅薏仁為農園商品，規格、售價與供應情況請洽農園；手工餅與 ESG 禮盒為<strong>提案構想，尚未販售</strong>。</p>
 </section>
 <section class="band pfeature reveal">
-  <div class="pf-art">${photoOr(hero.image, hero.art, '紅薏仁插畫示意')}</div>
+  <div class="pf-art">${photoOr(hero.image, hero.art, '農園紅薏仁實拍照片')}</div>
   <div class="pf-text">
     <p class="eyebrow">Signature grain</p>
     <h2>${h(hero.name)}</h2>
     <p class="lead">${h(hero.story)}</p>
     <dl class="kv"><dt>規格</dt><dd>${h(hero.spec)}</dd><dt>供應</dt><dd>${h(hero.status)}</dd></dl>
-    <button class="btn" data-product="${hero.id}">查看產品資訊與履歷 ${icon('arrow')}</button>
+    <button class="btn" data-product="${hero.id}">查看產品資訊 ${icon('arrow')}</button>
   </div>
 </section>
 <section class="band">
@@ -74,7 +55,7 @@ export default {
       const q = s.q.trim().toLowerCase();
       const list = products.filter((p) => (s.cat === '全部' || p.category === s.cat) && (!q || [p.name, p.nameEn, p.summary, ...p.features].join(' ').toLowerCase().includes(q)));
       grid.innerHTML = list.length ? list.map((p) => `<article class="pitem">
-        <button class="pitem-art" data-product="${p.id}" aria-label="查看 ${h(p.name)}">${photoOr(p.image, p.art, `${p.name} 插畫示意`)}</button>
+        <button class="pitem-art" data-product="${p.id}" aria-label="查看 ${h(p.name)}">${photoOr(p.image, p.art, `${p.name}${p.proposal ? '概念示意' : '實拍照片'}`)}</button>
         <p class="meta">${h(p.category)} ${p.proposal ? tag('proposal') : ''}</p>
         <h3>${h(p.name)} <em>${h(p.nameEn)}</em></h3>
         <p>${h(p.summary)}</p>

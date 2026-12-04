@@ -1,8 +1,9 @@
-// 農產品資料（示意）。規格、供應狀態與溯源資訊皆待農園確認後替換。
+// 僅列農園紅薏仁與團隊提案商品。未確認的規格與供應資訊不作販售承諾。
 // image 空白時顯示品牌插畫；art 指定插畫樣式。
+import redCoixImg from '../assets/red-coix.jpg';
 import giftImg from '../assets/giftbox-concept.jpg';
 
-export const productCategories = ['全部', '穀物', '加工品', '格外品', '提案商品'];
+export const productCategories = ['全部', '穀物', '提案商品'];
 
 export const products = [
   {
@@ -12,72 +13,15 @@ export const products = [
     nameEn: 'Red Coix Seed',
     category: '穀物',
     art: 'grain',
-    image: '',
-    status: '當季供應（示意）',
-    summary: '友善無農藥栽培、保留紅色麩皮的國產全穀穀粒，帶有淡淡穀香與紮實口感。',
-    features: ['友善無農藥栽培', '保留麩皮的國產全穀穀粒', '外觀不一，風味一致', '適合煮粥、燉湯與炊飯'],
-    spec: '600 公克／袋（示意規格）',
-    usage: '洗淨後浸泡 4–6 小時，可與白米 1:3 混煮，或燉煮成甜湯、鹹粥。',
-    storage: '密封後置於陰涼乾燥處；開封後建議冷藏並於一個月內食用完畢。',
-    story: '紅薏仁長得不算整齊，顆粒大小、顏色深淺都不太一樣。我們把這些「不完美」留下來，因為它們同樣來自這片土地的陽光與雨水。',
-    trace: {
-      region: '新北市樹林區・北大柑園樂活農園',
-      batch: 'DEMO-2026-RC01',
-      planted: '2026-03-18',
-      harvested: '2026-08-06',
-      method: '友善無農藥栽培；綠色保育標章紀錄（證書資訊待農園提供）',
-      process: ['日曬乾燥', '帶殼低溫冷藏', '脫殼', '物理分級'],
-      packing: '真空包裝，包裝日 2026-09-02（示意）',
-    },
-    isDemo: true,
-  },
-  {
-    id: 'coix-powder',
-    name: '紅薏仁粉',
-    nameEn: 'Roasted Coix Powder',
-    category: '加工品',
-    art: 'powder',
-    image: '',
-    status: '少量供應（示意）',
-    summary: '紅薏仁低溫烘焙後研磨，沖泡即飲。',
-    features: ['烘焙研磨', '可直接沖泡', '也能加入烘焙點心'],
-    spec: '300 公克／罐（示意規格）',
-    usage: '2–3 匙加入 200 毫升溫熱水或牛奶攪拌均勻。',
-    storage: '開封後密封冷藏，避免受潮結塊。',
-    story: '把顆粒較碎的紅薏仁磨成粉，讓每一粒穀物都能被好好利用。',
-    isDemo: true,
-  },
-  {
-    id: 'coix-tea',
-    name: '焙炒紅薏仁茶',
-    nameEn: 'Roasted Coix Tea',
-    category: '加工品',
-    art: 'tea',
-    image: '',
-    status: '預計供應（示意）',
-    summary: '焙炒後的紅薏仁穀粒，熱水沖泡帶有溫和的焙香。',
-    features: ['焙炒穀粒', '熱泡、冷泡皆可', '泡完的穀粒可直接食用'],
-    spec: '15 公克 × 10 包（示意規格）',
-    usage: '一包加入 500 毫升熱水，悶泡 10 分鐘。',
-    storage: '常溫陰涼處保存，開封後盡快飲用。',
-    story: '市集上最常被問的問題，是「薏仁也可以泡茶嗎？」——可以，而且很香。',
-    isDemo: true,
-  },
-  {
-    id: 'imperfect-coix',
-    name: '格外品紅薏仁',
-    nameEn: 'Imperfect Red Coix',
-    category: '格外品',
-    art: 'imperfect',
-    image: '',
-    status: '依採收狀況供應（示意）',
-    summary: '粒徑不均或去殼碎裂、但符合食用標準的「物理格外品」紅薏仁，適合料理與加工。',
-    features: ['符合食用標準', '外觀不一', '適合打漿、燉煮與烘焙'],
-    spec: '1 公斤／袋（示意規格）',
-    usage: '適合打成米漿、燉煮甜湯，或作為烘焙原料。',
-    storage: '密封冷藏，建議兩個月內使用完畢。',
-    story: '格外品不是次級品，只是長得不一樣。它們也是「我很醜，可是我很有溫度」ESG 庇護共好禮盒的主角。',
-    isDemo: true,
+    image: redCoixImg,
+    status: '供應情況請洽農園',
+    summary: '北大柑園樂活農園的紅薏仁，照片為農園產品實拍。規格與供應情況請向農園洽詢。',
+    features: ['農園紅薏仁', '產品實拍展示', '規格與購買方式請洽農園'],
+    spec: '包裝重量與售價請洽農園',
+    usage: '請依實際包裝標示或農園提供的料理方式處理。',
+    storage: '請依實際包裝標示保存，保存期限請向農園確認。',
+    story: '從農園的紅薏仁出發，認識土地與穀物的故事。這裡以實拍照片介紹產品，購買資訊請洽農園官方粉絲專頁。',
+    isDemo: false,
   },
   {
     id: 'coix-cookie',

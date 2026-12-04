@@ -37,8 +37,8 @@ const official: MarketEvent[] = [
 // 以下四筆僅供介面展示，日期隨瀏覽當天變動，不是正式行程。
 const demoRaw = [
   { id: 'demo-01', dayOffset: -13, start: '13:00', end: '17:00', name: '食農教育體驗日', type: '食農體驗', location: '柑園農園周邊（示意地點）', mapQuery: '新北市樹林區柑園', products: ['紅薏仁'], description: '示範活動：認識穀物與友善耕作，並非實際開放報名的課程。' },
-  { id: 'demo-02', dayOffset: 4, start: '08:30', end: '13:00', name: '三峽假日小農市集', type: '農夫市集', location: '三峽區（示意地點）', mapQuery: '新北市三峽區', products: ['紅薏仁', '當季蔬菜'], description: '示範活動：展示小農市集資訊，並非農園正式公告。' },
-  { id: 'demo-03', dayOffset: 11, start: '10:00', end: '16:00', name: '樹林社區農夫市集', type: '農夫市集', location: '樹林區（示意地點）', mapQuery: '新北市樹林區', products: ['紅薏仁', '紅薏仁粉'], description: '示範活動：展示格外品料理介紹，並非農園正式公告。' },
+  { id: 'demo-02', dayOffset: 4, start: '08:30', end: '13:00', name: '三峽假日小農市集', type: '農夫市集', location: '三峽區（示意地點）', mapQuery: '新北市三峽區', products: ['紅薏仁'], description: '示範活動：展示小農市集資訊，並非農園正式公告。' },
+  { id: 'demo-03', dayOffset: 11, start: '10:00', end: '16:00', name: '樹林社區農夫市集', type: '農夫市集', location: '樹林區（示意地點）', mapQuery: '新北市樹林區', products: ['紅薏仁'], description: '示範活動：展示紅薏仁產品介紹，並非農園正式公告。' },
   { id: 'demo-04', dayOffset: 19, start: '13:30', end: '16:30', name: '紅薏仁食農小教室', type: '食農體驗', location: '柑園農園周邊（示意地點）', mapQuery: '新北市樹林區柑園', products: ['紅薏仁'], description: '示範活動：展示小班制體驗資訊，並非實際開放報名的課程。' },
 ];
 function build(base = new Date()): MarketEvent[] {
