@@ -1,3 +1,4 @@
+import farmCutPhoto from '../assets/story-farm_cut.png';
 import sunsetPhoto from '../assets/story-sunset.png';
 import './home-hero.css';
 import culturePhoto from '../assets/indigenous-culture.png';
@@ -66,7 +67,7 @@ export default {
 
 <section class="band story-sec">
   <div class="story-grid">
-    <div class="story-art reveal">${art('field', '農田與紅薏仁插畫（情境示意）')}</div>
+    <div class="story-art reveal"><img src="${farmCutPhoto}" alt="北大柑園樂活農園田區景觀" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></div>
     <div class="story-text reveal">
       <p class="eyebrow">ROOTED IN NATURE</p>
       <h2>不完美，才是自然的樣子。</h2>
